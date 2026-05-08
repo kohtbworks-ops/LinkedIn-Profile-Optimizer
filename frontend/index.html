@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Profile Optimizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon"><i class="fab fa-linkedin"></i></div>
+        <div>
+          <div class="logo-title">LinkedIn Optimizer</div>
+          <div class="logo-sub">AI-Powered Profile Analysis</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;" id="nav-auth-area">
+        <!-- Filled by JS based on login state -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🚀 Built for Job Seekers & Professionals</div>
+      <h1 class="hero-title">Turn Your LinkedIn Profile<br>Into a <span class="highlight">Recruiter Magnet</span></h1>
+      <p class="hero-sub">Get AI-powered suggestions for your headline, summary, skills, and keywords in seconds — no sign-up needed.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>3x</strong><span>More Profile Views</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>40%</strong><span>Better ATS Match</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>100%</strong><span>Free to Use</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main">
+
+    <!-- INPUT SECTION -->
+    <section class="card input-card" id="input-section">
+      <div class="card-header">
+        <div class="card-icon blue"><i class="fas fa-user-edit"></i></div>
+        <div>
+          <h2 class="card-title">Enter Your Profile Details</h2>
+          <p class="card-desc">Fill in as much as you can — more info = better suggestions</p>
+        </div>
+      </div>
+
+      <form id="profile-form">
+
+        <!-- Row 1: Name + Target Role -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">
+              <i class="fas fa-user"></i> Your Name <span class="required">*</span>
+            </label>
+            <input type="text" id="name" placeholder="e.g. Riya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="target_role">
+              <i class="fas fa-crosshairs"></i> Target Role (optional)
+            </label>
+            <input type="text" id="target_role" placeholder="e.g. Data Scientist at a startup" />
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <div class="form-group">
+          <label for="headline">
+            <i class="fas fa-heading"></i> Current LinkedIn Headline <span class="required">*</span>
+          </label>
+          <input type="text" id="headline" placeholder="e.g. Software Developer at TCS | Python | Java" required />
+          <div class="char-counter"><span id="headline-count">0</span>/220 characters</div>
+        </div>
+
+        <!-- Summary -->
+        <div class="form-group">
+          <label for="summary">
+            <i class="fas fa-align-left"></i> About / Summary Section <span class="required">*</span>
+          </label>
+          <textarea id="summary" rows="5" placeholder="Paste your current LinkedIn About section here. If empty, leave blank and we'll write one for you." required></textarea>
+          <div class="char-counter"><span id="summary-count">0</span> words</div>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-group">
+          <label for="skills">
+            <i class="fas fa-tools"></i> Your Skills <span class="required">*</span>
+          </label>
+          <input type="text" id="skills" placeholder="Python, Machine Learning, SQL, React, Data Analysis..." required />
+          <div class="field-hint">Separate with commas</div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group">
+          <label for="experience">
+            <i class="fas fa-briefcase"></i> Work Experience (optional)
+          </label>
+          <textarea id="experience" rows="4" placeholder="e.g.&#10;Software Engineer at Infosys (2022-2024)&#10;- Worked on backend APIs&#10;- Led migration to AWS&#10;- Improved system performance"></textarea>
+        </div>
+
+        <!-- Resume Text -->
+        <div class="form-group">
+          <label for="resume_text">
+            <i class="fas fa-file-alt"></i> Resume Text (optional)
+          </label>
+          <textarea id="resume_text" rows="4" placeholder="Paste any additional content from your resume here for better analysis..."></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="submit-btn">
+          <i class="fas fa-magic"></i>
+          <span>Analyze & Optimize My Profile</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- LOADING ANIMATION -->
+    <div class="loading-overlay" id="loading" style="display:none;">
+      <div class="loading-card">
+        <div class="spinner-container">
+          <div class="spinner"></div>
+          <div class="spinner-inner"></div>
+        </div>
+        <p class="loading-title">Analyzing your profile...</p>
+        <div class="loading-steps" id="loading-steps">
+          <div class="loading-step active" id="step-1">
+            <i class="fas fa-search"></i> Scanning keywords
+          </div>
+          <div class="loading-step" id="step-2">
+            <i class="fas fa-chart-bar"></i> Calculating score
+          </div>
+          <div class="loading-step" id="step-3">
+            <i class="fas fa-pen"></i> Generating suggestions
+          </div>
+          <div class="loading-step" id="step-4">
+            <i class="fas fa-check-circle"></i> Finalizing report
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RESULTS SECTION ===== -->
+    <section id="results-section" style="display:none;">
+
+      <!-- Score Card -->
+      <div class="card score-card">
+        <div class="score-header">
+          <div>
+            <h2 class="card-title">Profile Score</h2>
+            <p class="card-desc">Based on completeness, keywords, and optimization</p>
+          </div>
+          <div class="score-circle-wrap">
+            <svg viewBox="0 0 120 120" class="score-svg">
+              <circle class="score-bg" cx="60" cy="60" r="52"/>
+              <circle class="score-fill" id="score-ring" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="score-number" id="score-number">0</div>
+          </div>
+        </div>
+
+        <!-- Score Breakdown Bars -->
+        <div class="score-breakdown" id="score-breakdown">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="headline"><i class="fas fa-heading"></i> Headline</button>
+        <button class="tab-btn" data-tab="summary"><i class="fas fa-align-left"></i> Summary</button>
+        <button class="tab-btn" data-tab="keywords"><i class="fas fa-tags"></i> Keywords</button>
+        <button class="tab-btn" data-tab="skills"><i class="fas fa-tools"></i> Skills</button>
+        <button class="tab-btn" data-tab="tips"><i class="fas fa-lightbulb"></i> ATS Tips</button>
+      </div>
+
+      <!-- TAB: Headline -->
+      <div class="tab-content active" id="tab-headline">
+        <div class="card result-card">
+          <div class="result-section">
+            <div class="result-label before-label">
+              <i class="fas fa-times-circle"></i> Current Headline
+            </div>
+            <div class="result-box before-box" id="hl-original"></div>
+          </div>
+
+          <div class="issues-list" id="hl-issues"></div>
+
+          <div class="result-section">
+            <div class="result-label after-label">
+              <i class="fas fa-check-circle"></i> Suggested Headlines
+            </div>
+            <div id="hl-suggestions"></div>
+          </div>
+
+          <div class="char-info" id="hl-char-info"></div>
+        </div>
+      </div>
+
+      <!-- TAB: Summary -->
+      <div class="tab-content" id="tab-summary">
+        <div class="card result-card">
+          <div class="result-section">
+            <div class="result-label before-label">
+              <i class="fas fa-times-circle"></i> Current Summary
+            </div>
+            <div class="result-box before-box" id="sum-original"></div>
+          </div>
+
+          <div class="issues-list" id="sum-issues"></div>
+
+          <div class="result-section">
+            <div class="result-label after-label">
+              <i class="fas fa-check-circle"></i> Optimized Summary
+            </div>
+            <div class="result-box after-box" id="sum-improved"></div>
+            <div class="copy-row">
+              <span class="word-counts" id="sum-word-counts"></span>
+              <button class="copy-btn" onclick="copyText('sum-improved')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="tips-box" id="sum-tips"></div>
+        </div>
+      </div>
+
+      <!-- TAB: Keywords -->
+      <div class="tab-content" id="tab-keywords">
+        <div class="card result-card">
+          <div class="keywords-grid" id="keywords-content">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Skills -->
+      <div class="tab-content" id="tab-skills">
+        <div class="card result-card">
+          <div id="skills-content">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ATS Tips -->
+      <div class="tab-content" id="tab-tips">
+        <div class="card result-card">
+          <div id="tips-content">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Re-analyze button -->
+      <div class="reanalyze-row">
+        <button class="btn-secondary" onclick="resetForm()">
+          <i class="fas fa-redo"></i> Analyze Another Profile
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>LinkedIn Profile Optimizer &nbsp;|&nbsp; Built with FastAPI + Vanilla JS &nbsp;|&nbsp; Running on localhost</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script src="js/auth-nav.js"></script>
+
+</body>
+</html>

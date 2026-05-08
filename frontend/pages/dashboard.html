@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard — LinkedIn Optimizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0A66C2;--blue-dark:#004182;--blue-light:#EAF3FB;--blue-mid:#B6D4F5;
+  --green:#057642;--green-light:#E7F5EE;
+  --amber:#B54708;--amber-light:#FEF3E2;
+  --red:#B91C1C;--red-light:#FEE2E2;
+  --gray-50:#F8F9FA;--gray-100:#F1F3F5;--gray-200:#E9ECEF;
+  --gray-300:#DEE2E6;--gray-500:#6C757D;--gray-700:#495057;--gray-900:#212529;
+  --white:#fff;--font:'Plus Jakarta Sans',sans-serif;
+  --radius:12px;--shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-900);}
+
+/* NAV */
+.nav{background:white;border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
+.nav-inner{max-width:1000px;margin:0 auto;padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.logo-icon{width:36px;height:36px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;}
+.logo-text{font-size:15px;font-weight:700;color:var(--gray-900);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gray-700);}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:700;overflow:hidden;}
+.user-avatar img{width:100%;height:100%;object-fit:cover;}
+.btn-sm{padding:7px 14px;font-family:var(--font);font-size:13px;font-weight:600;border-radius:7px;cursor:pointer;border:none;transition:all .2s;}
+.btn-outline{background:white;color:var(--blue);border:1.5px solid var(--blue);}
+.btn-outline:hover{background:var(--blue-light);}
+.btn-blue{background:var(--blue);color:white;}
+.btn-blue:hover{opacity:.9;}
+.btn-red{background:white;color:var(--red);border:1.5px solid #FECACA;}
+.btn-red:hover{background:var(--red-light);}
+
+/* LAYOUT */
+.page{max-width:1000px;margin:0 auto;padding:1.75rem 1.5rem;}
+.page-header{margin-bottom:1.5rem;}
+.page-title{font-size:22px;font-weight:700;}
+.page-sub{font-size:14px;color:var(--gray-500);margin-top:3px;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-bottom:1.5rem;}
+@media(max-width:700px){.grid{grid-template-columns:1fr;}}
+
+/* CARDS */
+.card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+.card-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray-500);margin-bottom:6px;}
+.card-val{font-size:28px;font-weight:700;color:var(--gray-900);}
+.card-sub{font-size:12px;color:var(--gray-500);margin-top:4px;}
+.card-icon-wrap{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.ci{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.ci-blue{background:var(--blue-light);color:var(--blue);}
+.ci-green{background:var(--green-light);color:var(--green);}
+.ci-amber{background:var(--amber-light);color:var(--amber);}
+
+/* DAILY SECTION */
+.section-title{font-size:17px;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem;}
+@media(max-width:700px){.daily-grid{grid-template-columns:1fr;}}
+
+.daily-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+.dc-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--gray-100);}
+.dc-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.dc-title{font-size:14px;font-weight:700;}
+.dc-sub{font-size:12px;color:var(--gray-500);}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-amber{background:var(--amber-light);color:var(--amber);}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-red{background:var(--red-light);color:var(--red);}
+
+.info-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:13px;line-height:1.5;}
+.info-row i{color:var(--blue);flex-shrink:0;margin-top:2px;width:14px;}
+
+.post-hook{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:8px;padding:10px 13px;font-size:13px;font-style:italic;color:var(--blue-dark);margin-bottom:10px;line-height:1.5;}
+.post-format{font-size:12px;color:var(--gray-500);}
+
+.stars{color:#F59E0B;font-size:13px;margin-left:4px;}
+
+/* TASK CARD */
+.task-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);margin-bottom:1.5rem;}
+.task-badge{float:right;}
+.task-title{font-size:16px;font-weight:700;margin-bottom:6px;}
+.task-detail{font-size:14px;color:var(--gray-700);line-height:1.6;margin-bottom:.75rem;}
+.task-meta{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--gray-500);}
+.task-meta span{display:flex;align-items:center;gap:4px;}
+
+/* GOALS */
+.goals-list{display:flex;flex-direction:column;gap:8px;}
+.goal-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;font-size:13px;}
+.goal-num{width:22px;height:22px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+
+/* HISTORY */
+.history-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gray-100);font-size:13px;}
+.history-row:last-child{border-bottom:none;}
+.history-score{font-size:20px;font-weight:700;color:var(--blue);min-width:50px;}
+.history-date{color:var(--gray-500);}
+.history-btn{padding:5px 12px;background:var(--blue-light);color:var(--blue);border:none;border-radius:6px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+
+/* INSIGHT */
+.insight-box{background:linear-gradient(135deg,#003366,#0A66C2);color:white;border-radius:var(--radius);padding:1.4rem;margin-bottom:1.5rem;}
+.insight-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;opacity:.7;margin-bottom:.5rem;}
+.insight-text{font-size:14px;line-height:1.7;opacity:.95;}
+
+.greeting-bar{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.1rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);}
+.greeting-text{font-size:15px;font-weight:600;}
+.greeting-sub{font-size:13px;color:var(--gray-500);}
+
+.loading-dash{text-align:center;padding:3rem;color:var(--gray-500);}
+.spinner{display:inline-block;width:32px;height:32px;border:3px solid var(--gray-200);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:.75rem;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">
+      <div class="logo-icon"><i class="fab fa-linkedin-in"></i></div>
+      <span class="logo-text">LinkedIn Optimizer</span>
+    </a>
+    <div class="nav-right">
+      <div class="user-chip">
+        <div class="user-avatar" id="nav-avatar">?</div>
+        <span id="nav-name">Loading...</span>
+      </div>
+      <button class="btn-sm btn-outline" onclick="window.location.href='../index.html'">
+        <i class="fas fa-magic"></i> Optimizer
+      </button>
+      <button class="btn-sm btn-red" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page" id="page-content">
+  <div class="loading-dash">
+    <div class="spinner"></div>
+    <div>Loading your dashboard...</div>
+  </div>
+</div>
+
+<script>
+const API   = "http://localhost:8000";
+const token = localStorage.getItem("token");
+const user  = JSON.parse(localStorage.getItem("user") || "null");
+
+// Redirect to login if not authenticated
+if (!token || !user) {
+  window.location.href = "login.html";
+}
+
+// Handle LinkedIn OAuth redirect (token in URL)
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("token")) {
+  localStorage.setItem("token", urlParams.get("token"));
+  // Fetch user info
+  fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${urlParams.get("token")}` }})
+    .then(r => r.json())
+    .then(d => { localStorage.setItem("user", JSON.stringify(d.user)); location.href = "dashboard.html"; });
+}
+
+function logout() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+// Set nav user info
+function setNav() {
+  if (!user) return;
+  document.getElementById("nav-name").textContent = user.name.split(" ")[0];
+  const av = document.getElementById("nav-avatar");
+  if (user.avatar_url) {
+    av.innerHTML = `<img src="${user.avatar_url}" alt="${user.name}"/>`;
+  } else {
+    av.textContent = user.name.charAt(0).toUpperCase();
+  }
+}
+
+function stars(score) {
+  const filled = Math.round((score / 5) * 5);
+  return Array(5).fill(0).map((_, i) =>
+    `<i class="fas fa-star" style="color:${i < filled ? '#F59E0B' : '#D1D5DB'}"></i>`
+  ).join("");
+}
+
+function scoreColor(s) {
+  return s >= 70 ? "#057642" : s >= 45 ? "#B54708" : "#B91C1C";
+}
+
+async function loadDashboard() {
+  setNav();
+
+  // Load daily suggestions + history in parallel
+  const [dailyRes, histRes] = await Promise.all([
+    fetch(`${API}/daily`, { headers: { Authorization: `Bearer ${token}` } }),
+    fetch(`${API}/history`, { headers: { Authorization: `Bearer ${token}` } }),
+  ]);
+
+  const daily = await dailyRes.json();
+  const hist  = await histRes.json();
+
+  const score = user?.last_score || 0;
+
+  const content = document.getElementById("page-content");
+  content.innerHTML = `
+    <!-- Greeting -->
+    <div class="greeting-bar">
+      <div style="font-size:24px;">👋</div>
+      <div>
+        <div class="greeting-text">${daily.greeting}</div>
+        <div class="greeting-sub">${daily.date}</div>
+      </div>
+    </div>
+
+    <!-- Insight of the day -->
+    <div class="insight-box">
+      <div class="insight-label">💡 Insight of the day</div>
+      <div class="insight-text">${daily.insight}</div>
+    </div>
+
+    <!-- Score cards -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon-wrap">
+          <div class="ci ci-blue"><i class="fas fa-chart-pie"></i></div>
+          <div class="badge badge-${score >= 70 ? 'green' : score >= 45 ? 'amber' : 'red'}">${score >= 70 ? 'Strong' : score >= 45 ? 'Growing' : 'Needs work'}</div>
+        </div>
+        <div class="card-label">Profile Score</div>
+        <div class="card-val" style="color:${scoreColor(score)}">${score || '—'}<span style="font-size:16px;color:var(--gray-500)">/100</span></div>
+        <div class="card-sub">${score ? 'Based on your last analysis' : 'Run optimizer to get your score'}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon-wrap">
+          <div class="ci ci-green"><i class="fas fa-briefcase"></i></div>
+          <div class="badge badge-${daily.apply_suggestion.is_best_apply_day ? 'green' : 'amber'}">
+            ${daily.apply_suggestion.is_best_apply_day ? '✓ Best day' : 'Okay to apply'}
+          </div>
+        </div>
+        <div class="card-label">Apply Today?</div>
+        <div class="card-val" style="font-size:20px;">${daily.apply_suggestion.today}</div>
+        <div class="card-sub">${daily.apply_suggestion.best_time}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon-wrap">
+          <div class="ci ci-amber"><i class="fas fa-pen-nib"></i></div>
+          <div>${stars(daily.post_suggestion.post_quality_score)}</div>
+        </div>
+        <div class="card-label">Post Today?</div>
+        <div class="card-val" style="font-size:20px;">${daily.post_suggestion.best_day_to_post}</div>
+        <div class="card-sub">${daily.post_suggestion.best_time}</div>
+      </div>
+    </div>
+
+    <!-- Today's profile task -->
+    <div class="section-title"><i class="fas fa-bullseye" style="color:var(--blue)"></i> Today's Profile Task</div>
+    <div class="task-card">
+      <div class="task-badge">
+        <span class="badge badge-${daily.profile_task.impact === 'High' ? 'red' : 'amber'}">${daily.profile_task.priority}</span>
+      </div>
+      <div class="task-title">${daily.profile_task.task}</div>
+      <div class="task-detail">${daily.profile_task.detail}</div>
+      <div class="task-meta">
+        <span><i class="fas fa-clock"></i> ${daily.profile_task.time}</span>
+        <span><i class="fas fa-bolt"></i> ${daily.profile_task.impact} impact</span>
+      </div>
+    </div>
+
+    <!-- Daily cards grid -->
+    <div class="section-title"><i class="fas fa-calendar-day" style="color:var(--blue)"></i> Today's Action Plan</div>
+    <div class="daily-grid">
+
+      <!-- Post suggestion -->
+      <div class="daily-card">
+        <div class="dc-header">
+          <div class="dc-icon" style="background:#FEF3E2;color:#B54708;"><i class="fas fa-pen-nib"></i></div>
+          <div>
+            <div class="dc-title">What to Post</div>
+            <div class="dc-sub">${daily.post_suggestion.is_good_day ? '🟢 Great day to post' : '🟡 Post if you can — Tue/Wed/Thu are better'}</div>
+          </div>
+        </div>
+
+        <div class="info-row"><i class="fas fa-clock"></i><div><strong>Best time:</strong> ${daily.post_suggestion.best_time}</div></div>
+        <div class="info-row"><i class="fas fa-info-circle"></i><div style="font-size:12px;color:var(--gray-500)">${daily.post_suggestion.timing_reason}</div></div>
+
+        <div style="margin:.75rem 0 .4rem;font-size:12px;font-weight:700;color:var(--gray-700);">📝 Post idea — ${daily.post_suggestion.idea.type}</div>
+        <div class="post-hook">"${daily.post_suggestion.idea.hook}"</div>
+        <div class="post-format"><strong>Format:</strong> ${daily.post_suggestion.idea.format}</div>
+
+        <div style="margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--gray-100);font-size:12px;color:var(--amber);">
+          <i class="fas fa-lightbulb"></i> ${daily.post_suggestion.content_tip}
+        </div>
+      </div>
+
+      <!-- Apply suggestion -->
+      <div class="daily-card">
+        <div class="dc-header">
+          <div class="dc-icon" style="background:var(--green-light);color:var(--green);"><i class="fas fa-paper-plane"></i></div>
+          <div>
+            <div class="dc-title">When to Apply</div>
+            <div class="dc-sub">${daily.apply_suggestion.urgency_message || ''}</div>
+          </div>
+        </div>
+
+        <div class="info-row"><i class="fas fa-calendar-check"></i><div><strong>Best days:</strong> ${daily.apply_suggestion.best_days.join(", ")}</div></div>
+        <div class="info-row"><i class="fas fa-clock"></i><div><strong>Best time:</strong> ${daily.apply_suggestion.best_time}</div></div>
+        <div class="info-row"><i class="fas fa-info-circle"></i><div style="font-size:12px;color:var(--gray-500)">${daily.apply_suggestion.reason}</div></div>
+        <div class="info-row"><i class="fas fa-bolt"></i><div style="font-size:12px;color:var(--green);font-weight:600">${daily.apply_suggestion.apply_within}</div></div>
+
+        <div style="margin-top:.85rem;padding:.75rem;background:var(--red-light);border-radius:7px;font-size:12px;color:var(--red);">
+          <i class="fas fa-ban"></i> <strong>Avoid:</strong> ${daily.apply_suggestion.avoid_tip}
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly goals -->
+    <div class="section-title"><i class="fas fa-trophy" style="color:#F59E0B"></i> This Week's Goals</div>
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="goals-list">
+        ${daily.weekly_goals.map((g,i) => `
+          <div class="goal-item">
+            <div class="goal-num">${i+1}</div>
+            <span>${g}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <!-- Analysis History -->
+    <div class="section-title"><i class="fas fa-history" style="color:var(--blue)"></i> Analysis History</div>
+    <div class="card">
+      ${hist.history.length === 0
+        ? `<div style="text-align:center;padding:2rem;color:var(--gray-500);">
+             <i class="fas fa-chart-bar" style="font-size:32px;margin-bottom:.75rem;display:block;opacity:.3"></i>
+             No analyses yet. <a href="../index.html" style="color:var(--blue);">Run your first analysis →</a>
+           </div>`
+        : hist.history.map(h => `
+            <div class="history-row">
+              <div class="history-score" style="color:${scoreColor(h.score)}">${h.score}</div>
+              <div class="history-date">${h.created_at}</div>
+              <span class="badge badge-${h.score >= 70 ? 'green' : h.score >= 45 ? 'amber' : 'red'}">${h.score >= 70 ? 'Strong' : h.score >= 45 ? 'Growing' : 'Needs work'}</span>
+            </div>`).join("")
+      }
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn-sm btn-blue" onclick="window.location.href='../index.html'">
+        <i class="fas fa-magic"></i> Run Profile Optimizer
+      </button>
+    </div>
+  `;
+}
+
+loadDashboard().catch(err => {
+  document.getElementById("page-content").innerHTML =
+    `<div class="loading-dash">Error loading dashboard: ${err.message}.<br/>Make sure the backend is running.</div>`;
+});
+</script>
+</body>
+</html>
